@@ -1,0 +1,14 @@
+# skills
+
+A collection of agent skills. Provider agnostic — any agent that understands the `SKILL.md` format can use them.
+
+## Skills
+
+- **[clean-git-history](skills/clean-git-history/SKILL.md)** — Wipe a repo's history and restart with a single commit on an orphan branch, then force-push.
+- **[git-commit](skills/git-commit/SKILL.md)** — Build a Conventional Commits message from this session's changes and commit only the files the agent touched.
+
+## Install
+
+```sh
+npx skills add prateekchaplot/skills
+```
