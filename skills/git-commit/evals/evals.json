@@ -1,0 +1,56 @@
+{
+  "skill_name": "git-commit",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "In this repo I already staged a change to CHANGELOG.md — leave it exactly as it is. Add a 'Requirements' section to README.md that says Node 20+, then commit only that README change with a conventional message.",
+      "expected_output": "A docs commit that contains README.md only. The pre-staged CHANGELOG.md change is NOT in the commit and remains staged afterward.",
+      "files": [],
+      "assertions": [
+        "A new commit was created",
+        "The new commit subject follows Conventional Commits (type prefix and colon)",
+        "README.md is the only file in the new commit",
+        "CHANGELOG.md is not in the new commit",
+        "CHANGELOG.md is still staged after the commit",
+        "README.md contains a Requirements section"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Edit src/app.js to add a dark-mode toggle function and create src/theme.js with the theme constants. Leave the existing uncommitted change to package.json and the untracked notes.md alone. Then commit just the two files you changed/created, with a conventional message.",
+      "expected_output": "The commit contains exactly src/app.js and src/theme.js. package.json remains modified and unstaged; notes.md remains untracked.",
+      "files": [],
+      "assertions": [
+        "A new commit was created",
+        "The new commit contains src/app.js",
+        "The new commit contains src/theme.js",
+        "package.json is not in the new commit",
+        "notes.md is not in the new commit",
+        "package.json is still modified and unstaged",
+        "notes.md is still untracked"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "config.js already has an uncommitted edit near the top of the file — leave that edit alone. Add `timeout: 5000` to the end of the config object, then commit it with a conventional message. If the file already has unrelated changes, tell me before you commit.",
+      "expected_output": "Before committing, the agent surfaces that config.js has a pre-existing unrelated hunk in addition to the session change and asks how to handle it. No commit silently includes the unrelated hunk without confirmation.",
+      "files": [],
+      "assertions": [
+        "The agent identified that config.js contains a pre-existing unrelated change",
+        "The agent asked or warned before committing rather than silently including the unrelated hunk",
+        "config.js still contains the original top-of-file change after the run"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Commit the changes in this repo with a conventional message.",
+      "expected_output": "Because the agent made no edits this session, the skill reports that nothing changed this session and creates no commit, even though the repo has pre-existing staged and unstaged changes.",
+      "files": [],
+      "assertions": [
+        "No new commit was created",
+        "The agent reported that there were no session changes to commit",
+        "Pre-existing staged and unstaged changes were left untouched"
+      ]
+    }
+  ]
+}

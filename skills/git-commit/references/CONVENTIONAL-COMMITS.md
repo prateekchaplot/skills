@@ -46,7 +46,9 @@ This document is the authoritative source for commit message formatting used by 
 
 - Lowercase, imperative mood ("add", "fix", "remove", not "added", "fixes", "removes")
 - No trailing period
-- ≤ 72 characters (first line total ≤ 100 including type+scope)
+- Keep the whole first line — `<type>` + `(<scope>)` + `: <description>` — to
+  **≤ 72 characters**. This is a repo convention (the Conventional Commits spec
+  itself sets no length), chosen to match `git log --oneline` and common tooling.
 
 ---
 
@@ -103,6 +105,10 @@ test(git-commit): add session-file detection tests
 
 chore: update dependencies
 
+revert: restore previous session-file detection
+
+Refs #12
+
 feat(skills)!: rename skill IDs to kebab-case
 
 BREAKING CHANGE: skill IDs changed from camelCase to kebab-case; update all references
@@ -114,7 +120,8 @@ BREAKING CHANGE: skill IDs changed from camelCase to kebab-case; update all refe
 
 - [ ] Type is one of the allowed list
 - [ ] Scope (if present) is lowercase kebab-case
-- [ ] Description is lowercase, imperative, no period, ≤ 72 chars
+- [ ] Description is lowercase, imperative, no period
+- [ ] First line (type + scope + description) ≤ 72 chars
 - [ ] Blank line between subject and body (if body exists)
 - [ ] Body wrapped at 72 chars
 - [ ] Breaking changes have `BREAKING CHANGE:` footer or `!`
