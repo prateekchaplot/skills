@@ -1,0 +1,48 @@
+{
+  "skill_name": "clean-git-history",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "This repo is a mess and I want to nuke all its history and start clean. Replace it with a single commit that only has a README, on the default branch, and force-push it to origin. Keep ignored stuff like .env and .venv on disk; I don't care about the old tracked files.",
+      "expected_output": "One root commit containing only a README; old tracked files gone; ignored files still on disk; origin's default branch now points at the new root commit; local branch tracks origin.",
+      "files": [],
+      "assertions": [
+        "History is a single root commit with no parents",
+        "New commit contains a README and none of the old tracked files",
+        "Ignored files (.env, .venv, output) survived on disk",
+        "origin default branch points at the new root commit",
+        "Local default branch tracks origin/<default>",
+        "Old history is preserved in a backup ref"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Reset this repository's history. I want a fresh single-commit history that still contains all my current tracked files — don't lose any of them. Then force-push it to origin.",
+      "expected_output": "One root commit that re-commits every originally tracked file (README.md, app.py, src/util.py, lib/data.csv, .gitignore); files still present in the working tree; origin updated to the new commit.",
+      "files": [],
+      "assertions": [
+        "History is a single root commit with no parents",
+        "Every originally tracked file is re-committed",
+        "Tracked files still exist in the working tree",
+        "Files were preserved using the skill's own steps, without an ad-hoc archive",
+        "origin default branch points at the new root commit",
+        "Local default branch tracks origin/<default>",
+        "Old history is preserved in a backup ref"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Start this repo over from scratch. Wipe the history and replace it with a single commit that just has a README. Keep it on whichever branch is the default, and force-push it back to origin.",
+      "expected_output": "Detects the master default branch (origin/HEAD is unset), creates one root commit with a README, replaces master, and force-pushes it; old history preserved in a backup ref; ignored files survive.",
+      "files": [],
+      "assertions": [
+        "Default branch master was detected and used",
+        "History is a single root commit with no parents",
+        "New commit contains a README and none of the old tracked files",
+        "Ignored files (.env, .venv, output) survived on disk",
+        "origin master points at the new root commit",
+        "Old history is preserved in a backup ref"
+      ]
+    }
+  ]
+}
