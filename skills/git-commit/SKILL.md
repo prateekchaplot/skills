@@ -9,37 +9,37 @@ Commit only files this session created/edited, with a Conventional Commits messa
 
 ## 1. Detect session files and index state
 
-**Session set** = files created/edited this session (`write`, `edit`, shell formatters/linters/codegen) ∩ `git status --short`. Only these are committable. A touched file identical to HEAD drops out correctly.
+**Session set** = files created/edited this session, via `write`, `edit`, or shell formatters/linters/codegen, intersected with `git status --short`. Only these are committable. A touched file identical to HEAD drops out correctly.
 
 ```sh
 git status --short             # staged (col 1) | unstaged (col 2) | ?? untracked
 git diff --cached --name-only  # pre-staged set: in the index before this skill ran
 ```
 
-Record both lists. Session set empty → stop: **"Nothing changed this session to commit."** Never commit pre-existing changes.
+Record both lists. If the session set is empty, stop: **"Nothing changed this session to commit."** Never commit pre-existing changes.
 
 ## 2. Identify other files
 
 Others = every modified/untracked file outside the session set + the pre-staged set. One combined list, ask once:
 
-> Not from this session: <list>. Include any? (default: no)
+> Not from this session: <list>. Include any? Default: no.
 
-Non-opted files keep their state (staged, unstaged, or untracked).
+Non-opted files keep their state: staged, unstaged, or untracked.
 
 ## 3. Message
 
-Read `references/CONVENTIONAL-COMMITS.md` — authoritative grammar, type list, length limits, validation checklist. Draft `<type>[optional scope]: <description>` from session files + diff. Ambiguous → ask, don't guess.
+Read `references/CONVENTIONAL-COMMITS.md` for the authoritative grammar, type list, length limits, validation checklist. Draft `<type>[optional scope]: <description>` from session files + diff. If ambiguous, ask; don't guess.
 
 ## 4. Confirm
 
 Validate the draft against the reference checklist, then show:
 
 - proposed message
-- files to commit (session files + opted-in others)
+- files to commit: session files + opted-in others
 - pre-staged files that will be left out
 - deleted tracked files that will be recorded
 
-A file mixing session changes with unrelated hunks: **all-or-nothing** — whole file or drop; show its `git diff -- <file>`, user chooses. Partial staging only on explicit request (patch + `git apply --cached`).
+A file mixing session changes with unrelated hunks: **all-or-nothing**, whole file or drop; show its `git diff -- <file>`, user chooses. Partial staging only on explicit request, with patch + `git apply --cached`.
 
 Ask: **"Commit with this message and these files?"** Proceed only on explicit yes.
 
@@ -53,8 +53,8 @@ git commit -m "<subject>" -m "<body>" -- "<files-to-commit>"
 - `-- <paths>` scopes the commit; bare `git commit` commits the whole index, sweeping pre-staged files.
 - Untracked files must be `git add`ed first, else: `pathspec '<file>' did not match any file(s) known to git`.
 - Deleted tracked files: include in pathspec; deletion recorded.
-- `--` before paths, quote them (spaces, leading `-`).
-- One `-m` per paragraph (subject, body, footer); shell quoting cannot mangle newlines.
+- `--` before paths, quote them for spaces or a leading `-`.
+- One `-m` per paragraph: subject, body, footer; shell quoting cannot mangle newlines.
 
 ## 6. Verify and report
 

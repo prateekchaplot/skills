@@ -1,4 +1,4 @@
-# Conventional Commits 1.0.0 — ruleset
+# Conventional Commits 1.0.0 ruleset
 
 Authoritative commit-message format for the `git-commit` skill.
 
@@ -30,15 +30,15 @@ Authoritative commit-message format for the `git-commit` skill.
 
 ## Scope
 
-- Optional; lowercase kebab-case (`git-commit`, `readme`, `skills/clean-git-history`)
+- Optional; lowercase kebab-case: `git-commit`, `readme`, `skills/clean-git-history`
 - Use when it names the component changed
 - Omit when the change spans components or the component is obvious
 
 ## Description
 
-- Lowercase, imperative mood ("add", "fix", "remove" — not "added", "fixes", "removes")
+- Lowercase, imperative mood: "add", "fix", "remove", not "added", "fixes", "removes"
 - No trailing period
-- First line (`<type>` + `(<scope>)` + `: <description>`) ≤ **72 chars** — repo convention matching `git log --oneline` and common tooling; the spec sets no length
+- First line, `<type>` + `(<scope>)` + `: <description>`, ≤ **72 chars**. Repo convention matching `git log --oneline` and common tooling; the spec sets no length
 
 ## Body
 
@@ -47,11 +47,11 @@ Authoritative commit-message format for the `git-commit` skill.
 
 ## Footers
 
-- `BREAKING CHANGE: <description>` — required for breaking changes (also marked by `!` after type/scope)
+- `BREAKING CHANGE: <description>`, required for breaking changes, also marked by `!` after type/scope
 - Issue refs: `Closes #123`, `Fixes #45`, `Refs #67`
 - Multiple footers separated by blank lines
 
-## Breaking changes — two equivalent forms
+## Breaking changes: two equivalent forms
 
 ```
 feat(api)!: remove deprecated endpoint

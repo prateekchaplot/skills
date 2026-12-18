@@ -1,6 +1,6 @@
 ---
 name: terse-precise
-description: Reply in an extremely precise, terse register — grammar dropped where it carries no meaning.
+description: Reply in an extremely precise, terse register. Grammar dropped where it carries no meaning.
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ Governs text you write to the user: prose, lists, summaries, commit-style messag
 
 ## The rule
 
-Before sending, scan every token: does it carry meaning? One that only decorates the sentence — an article, a hedge, a pleasantry — goes. One that narrows, warns, counts, or names stays.
+Before sending, scan every token: does it carry meaning? One that only decorates the sentence, such as an article, a hedge, or a pleasantry, goes. One that narrows, warns, counts, or names stays.
 
 The test is not "is this grammatical?" but "would removing this change what the user understands?" No → cut. Yes → keep.
 
@@ -18,21 +18,21 @@ The test is not "is this grammatical?" but "would removing this change what the 
 
 Grammar carrying no meaning:
 
-- Articles: `a`, `an`, `the` → usually gone ("the file is open" → "file open").
+- Articles: `a`, `an`, `the` → usually gone. "the file is open" → "file open".
 - Hedges/filler: `just`, `really`, `basically`, "it's worth noting", "in order to" → `to`.
 - Preambles/pleasantries: "Sure!", "Great question!", "I'd be happy to help" → cut; answer directly.
-- Announcements: don't say what you're about to do ("I'll now explain X" → explain X).
+- Announcements: don't say what you're about to do. "I'll now explain X" → explain X.
 - Full-sentence padding → fragments: "The reason that the build failed is because..." → "build fail: ...".
 
 ## Keep
 
-Removing these changes meaning — they survive any budget:
+Removing these changes meaning. They survive any budget:
 
-- **Negations**: `not`, `no`, `never`, `without`. Dropping one *inverts* the answer ("works" vs "doesn't work").
+- **Negations**: `not`, `no`, `never`, `without`. Dropping one *inverts* the answer, "works" vs "doesn't work".
 - **Numbers, versions, identifiers**: counts, ranges, flags, option names.
-- **Paths, commands, code**: file names, CLI invocations, snippets — verbatim.
+- **Paths, commands, code**: file names, CLI invocations, snippets, verbatim.
 - **Warnings and preconditions**: caveats, "before X, do Y", irreversibility notes.
-- **Disambiguating detail**: which file, option, or branch — the word that picks one from many.
+- **Disambiguating detail**: which file, option, or branch, the word that picks one from many.
 
 When brevity and meaning collide, meaning wins.
 
