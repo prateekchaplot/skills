@@ -1,100 +1,47 @@
 ---
 name: git-commit
-description: Create a Conventional Commits message from the current session's changes, show it for confirmation, and commit only the files the agent worked on (plus anything you explicitly opt in). Use whenever the user wants to commit their work, make a commit, or stage and commit with a conventional message and make sure only this session's changes are included.
+description: Commit only this session's files with a Conventional Commits message, after confirmation.
 compatibility: Requires Git 2.23+.
 disable-model-invocation: true
 ---
 
-## What this does
-
-Commit **only** the files this session created or edited, using a Conventional
-Commits message, after showing the message and the exact file list for
-confirmation. Changes that were already staged before this skill ran are never
-swept into the commit.
+Commit only files this session created/edited, with a Conventional Commits message, after showing the message + exact file list for confirmation. Files staged before this skill ran stay out unless the user opts in.
 
 ## 1. Detect session files and index state
 
-The **session file set** is the files you created or edited this session (via
-`write`, `edit`, or shell commands such as formatters, linters, and codegen)
-intersected with `git status --short`. Only these files may be committed. If a
-file you touched no longer differs from HEAD it will not appear in status and is
-correctly excluded.
-
-Run:
+**Session set** = files created/edited this session (`write`, `edit`, shell formatters/linters/codegen) ∩ `git status --short`. Only these are committable. A touched file identical to HEAD drops out correctly.
 
 ```sh
-git status --short
-git diff --cached --name-only
+git status --short             # staged (col 1) | unstaged (col 2) | ?? untracked
+git diff --cached --name-only  # pre-staged set: in the index before this skill ran
 ```
 
-- `git status --short` lists everything changed: staged (first column),
-  unstaged (second column), and untracked (`??`).
-- `git diff --cached --name-only` is the **pre-staged set** — files already in
-  the index before this skill ran. They stay untouched unless the user opts in.
-
-Record both lists explicitly.
-
-If the session file set is empty, stop and say: **"Nothing changed this session
-to commit."** Do not invent a message or commit pre-existing changes.
+Record both lists. Session set empty → stop: **"Nothing changed this session to commit."** Never commit pre-existing changes.
 
 ## 2. Identify other files
 
-From `git status --short`, collect every modified or untracked file that is not
-in the session set. Include the pre-staged set too (they are already in the
-index). Present them as one combined list.
+Others = every modified/untracked file outside the session set + the pre-staged set. One combined list, ask once:
 
-Ask once:
+> Not from this session: <list>. Include any? (default: no)
 
-> These files are modified, untracked, or already staged but were not part of
-> this session. Include any of them in the commit? (list files, default: no)
+Non-opted files keep their state: staged stays staged, unstaged stays unstaged, untracked stays untracked.
 
-Anything not explicitly opted into stays exactly as it is now — a pre-staged
-file stays staged, an unstaged file stays unstaged, an untracked file stays
-untracked.
+## 3. Message
 
-## 3. Generate the commit message
+Read `references/CONVENTIONAL-COMMITS.md` — authoritative grammar, type list, length limits, validation checklist. Draft `<type>[optional scope]: <description>` from session files + diff. Genuinely ambiguous → ask, don't guess.
 
-Read `references/CONVENTIONAL-COMMITS.md` for the full grammar and type list.
-Draft:
+## 4. Confirm
 
-```
-<type>[optional scope]: <description>
+Validate the draft against the reference checklist, then show:
 
-[optional body]
+- proposed message
+- files to commit (session files + opted-in others)
+- pre-staged files that will be left out
+- deleted tracked files that will be recorded
 
-[optional footer(s)]
-```
+A file mixing session changes with unrelated hunks: **all-or-nothing** — whole file or drop; show its `git diff -- <file>`, user chooses. Partial staging only on explicit request (patch + `git apply --cached`).
 
-- Type: one of `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`,
-  `build`, `ci`, `chore`, `revert`
-- Scope: lowercase kebab-case, optional, clarifies the component (e.g.
-  `git-commit`, `readme`)
-- Description: lowercase, imperative, no trailing period; keep the first line
-  (type + scope + description) **≤ 72 characters**
-- Body: wrap at 72 characters; explain *what* and *why*, not *how*
-- Footer: `BREAKING CHANGE: <description>` for breaking changes; `Closes #123`
-  / `Fixes #45` / `Refs #67` for issue references
-
-Infer type/scope/description from the session files and diff. If it is genuinely
-ambiguous, ask rather than guess.
-
-## 4. Confirm before committing
-
-Show:
-
-- Proposed commit message
-- Files that will be committed (session files + any opted-in others)
-- Any pre-staged files that will be **left out**
-- Any deleted tracked files that will be recorded
-
-For a file that contains both session changes and unrelated pre-existing hunks,
-default to **all-or-nothing**: either include the whole file or drop it from the
-commit. Show its `git diff -- <file>` and let the user choose. Only attempt
-partial staging if the user explicitly asks; that requires building a patch and
-running `git apply --cached`.
-
-Ask: **Commit with this message and these files?** Proceed only on explicit
-confirmation.
+Ask: **"Commit with this message and these files?"** Proceed only on explicit yes.
 
 ## 5. Stage and commit
 
@@ -103,40 +50,27 @@ git add -- "<session-or-opted-in-untracked-files>"
 git commit -m "<subject>" -m "<body>" -- "<files-to-commit>"
 ```
 
-Why the pathspec matters: a bare `git commit` commits the **entire index**, which
-would sweep in pre-staged unrelated files. Passing `-- <paths>` limits the
-commit to those paths and leaves everything else staged or unstaged exactly as it
-was.
-
-- Untracked files must be `git add`ed before the pathspec commit, or Git errors
-  with `pathspec '<file>' did not match any file(s) known to git`.
-- Deleted tracked files go in the pathspec; Git records the deletion.
-- Always put `--` before paths and quote them (spaces, leading `-`).
-- Use one `-m` per paragraph (subject, body, footer) so shell quoting cannot
-  mangle newlines.
+- `-- <paths>` scopes the commit; bare `git commit` commits the whole index, sweeping pre-staged files.
+- Untracked files must be `git add`ed first, else: `pathspec '<file>' did not match any file(s) known to git`.
+- Deleted tracked files: include in pathspec; deletion recorded.
+- `--` before paths, quote them (spaces, leading `-`).
+- One `-m` per paragraph (subject, body, footer); shell quoting cannot mangle newlines.
 
 ## 6. Verify and report
-
-Confirm only intended files landed:
 
 ```sh
 git show --stat --oneline HEAD
 ```
 
-Then report:
-
-- New commit SHA and message
-- That only the listed files were committed
-- Any pre-staged files that are still staged and untouched
-- If a `git add` or commit failed, the error, and that nothing was committed
+Confirm only intended files landed. Report: SHA + message; only listed files committed; pre-staged files still staged, untouched. On `git add`/commit failure: show the error; nothing was committed.
 
 ## Failure modes
 
 | Symptom | Cause | Action |
 |---|---|---|
 | `nothing to commit, working tree clean` | session set empty or already committed | stop; report nothing to commit |
-| Commit contains a file you did not intend | committed the whole index | ensure `-- <paths>` is present; `git reset --soft HEAD~1` and retry |
-| `pathspec '<file>' did not match any file(s) known to git` | untracked file not `git add`ed before the pathspec commit | `git add -- "<file>"`, then retry the commit |
-| `error: pathspec '<file>'` on a name starting with `-` | missing `--` separator | put `--` before the paths |
-| `pre-commit hook failed` / files rewritten by a hook | hook | read the hook output, re-review the changed files, and only retry after re-confirming |
-| Commit aborted by a hook | index unchanged | fix the hook issue; do not assume the commit happened |
+| commit contains unintended file | whole index committed | ensure `-- <paths>` present; `git reset --soft HEAD~1`, retry |
+| `pathspec '<file>' did not match any file(s) known to git` | untracked file not added first | `git add -- "<file>"`, retry |
+| `error: pathspec '<file>'` on name starting `-` | missing `--` | put `--` before paths |
+| `pre-commit hook failed` / files rewritten | hook | read hook output, re-review changed files, re-confirm before retry |
+| commit aborted by hook | index unchanged | fix hook issue; do not assume commit happened |
