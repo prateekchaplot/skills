@@ -5,7 +5,7 @@ Authoritative commit-message format for the `git-commit` skill.
 ## Grammar
 
 ```
-<type>[optional scope]: <description]
+<type>[optional scope]: <description>
 
 [optional body]
 

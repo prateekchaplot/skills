@@ -24,11 +24,11 @@ Others = every modified/untracked file outside the session set + the pre-staged 
 
 > Not from this session: <list>. Include any? (default: no)
 
-Non-opted files keep their state: staged stays staged, unstaged stays unstaged, untracked stays untracked.
+Non-opted files keep their state (staged, unstaged, or untracked).
 
 ## 3. Message
 
-Read `references/CONVENTIONAL-COMMITS.md` — authoritative grammar, type list, length limits, validation checklist. Draft `<type>[optional scope]: <description>` from session files + diff. Genuinely ambiguous → ask, don't guess.
+Read `references/CONVENTIONAL-COMMITS.md` — authoritative grammar, type list, length limits, validation checklist. Draft `<type>[optional scope]: <description>` from session files + diff. Ambiguous → ask, don't guess.
 
 ## 4. Confirm
 
