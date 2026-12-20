@@ -1,0 +1,23 @@
+{
+  "name": "prateekchaplot-skills",
+  "version": "1.0.0",
+  "description": "Prateek Chaplot's provider-agnostic agent skills for git history hygiene, conventional commits, PR briefings, and terse precise writing.",
+  "author": {
+    "name": "Prateek Chaplot"
+  },
+  "repository": "https://github.com/prateekchaplot/skills",
+  "license": "MIT",
+  "keywords": [
+    "git",
+    "commits",
+    "pull-request",
+    "writing",
+    "skills"
+  ],
+  "skills": [
+    "./skills/clean-git-history",
+    "./skills/git-commit",
+    "./skills/pr-briefing",
+    "./skills/terse-precise"
+  ]
+}
