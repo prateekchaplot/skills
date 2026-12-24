@@ -1,5 +1,5 @@
 ---
-name: pr-briefing
+name: pr-brief
 description: Prepare a concise, senior-engineer-ready walkthrough of the current git diff.
 ---
 
