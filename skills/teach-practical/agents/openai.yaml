@@ -1,0 +1,5 @@
+interface:
+  display_name: "Teach Practical"
+  short_description: "Build hands-on coding labs in a teach workspace"
+policy:
+  allow_implicit_invocation: false
