@@ -1,0 +1,17 @@
+{
+  "name": "prateekchaplot-skills",
+  "version": "1.0.0",
+  "description": "Prateek Chaplot's provider-agnostic agent skills for PR briefings.",
+  "author": {
+    "name": "Prateek Chaplot"
+  },
+  "repository": "https://github.com/prateekchaplot/skills",
+  "keywords": [
+    "git",
+    "pull-request",
+    "skills"
+  ],
+  "skills": [
+    "./skills/pr-brief"
+  ]
+}
