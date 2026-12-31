@@ -4,7 +4,7 @@ A provider-agnostic collection of agent skills. Any agent that understands the `
 
 ## Skills
 
-- **[pr-brief](skills/pr-brief/SKILL.md)** (`/pr-brief`). Walk through the current git diff in four short sections.
+- **[pr-brief](skills/pr-brief/SKILL.md)** (`/pr-brief`). Brief a chosen change or code section in four short sections.
 
 ## Install
 
